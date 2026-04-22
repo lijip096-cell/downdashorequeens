@@ -1,0 +1,507 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prom Queen Voting 💖👑</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: "Comic Sans MS", cursive;
+
+      background-image: url("bg.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center 30%;
+      background-attachment: fixed;
+    }
+
+    /* 📱 mobile fix */
+    @media (max-width: 768px) {
+      body {
+        background-position: center 20%;
+        background-attachment: scroll;
+      }
+    }
+
+    .overlay {
+      background: rgba(255, 182, 193, 0.35);
+      backdrop-filter: blur(5px);
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      text-align: center;
+      color: #ff1493;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 50px;
+      text-shadow: 0 0 15px pink;
+    }
+
+    /* 👑 Crowns */
+    .crown {
+      position: absolute;
+      font-size: 50px;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .left-crown { top: 35%; left: 28%; }
+    .right-crown { top: 35%; right: 28%; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* 🎀 Bows */
+    .bow {
+      position: absolute;
+      font-size: 30px;
+      animation: spin 6s linear infinite;
+    }
+
+    .bow1 { top: 10%; left: 10%; }
+    .bow2 { top: 15%; right: 15%; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 💖 Buttons */
+    .buttons {
+      position: relative;
+      margin-top: 200px;
+      margin-bottom: 80px;
+      width: 100%;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(45deg, hotpink, lightpink);
+      color: white;
+      box-shadow: 0 0 15px pink;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px hotpink;
+    }
+
+    .votes {
+      margin-top: 20px;
+      font-size: 22px;
+      color: white;
+      text-shadow: 0 0 10px pink;
+    }
+
+    /* 💕 Heart trail */
+    .heart {
+      position: absolute;
+      font-size: 14px;
+      pointer-events: none;
+      animation: fade 1s linear forwards;
+    }
+
+    @keyframes fade {
+      to { opacity: 0; transform: scale(0.5); }
+    }
+
+    /* ✨ Glitter */
+    .glitter {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: pink;
+      border-radius: 50%;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* 🎉 Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 2s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(600px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* 💌 Popup */
+    .popup {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: hotpink;
+      padding: 20px 40px;
+      border-radius: 20px;
+      font-size: 24px;
+      box-shadow: 0 0 20px pink;
+      display: none;
+      animation: pop 0.4s ease;
+      z-index: 10;
+    }
+
+    @keyframes pop {
+      from { transform: translate(-50%, -60%) scale(0.5); opacity: 0; }
+      to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    /* ✨ Event info section with countdown */
+    .event-info {
+      margin-top: 80px;
+      background: rgba(255, 240, 245, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 50px 20px;
+      text-align: center;
+      color: #d6007f;
+      font-size: 24px;
+      border-top: 3px solid pink;
+      box-shadow: 0 -5px 25px rgba(255, 105, 180, 0.4);
+    }
+
+    .event-info h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px pink;
+    }
+
+    .countdown {
+      margin-bottom: 25px;
+    }
+
+    #timer {
+      font-size: 36px;
+      color: hotpink;
+      text-shadow: 0 0 10px pink;
+    }
+
+    /* 💖 Message section */
+    .message-section {
+      margin-top: 60px;
+      background: rgba(255, 200, 220, 0.7);
+      backdrop-filter: blur(6px);
+      padding: 50px 20px;
+      text-align: center;
+      color: #c4006e;
+      font-size: 26px;
+      border-top: 3px solid #ff8acb;
+      box-shadow: 0 -5px 25px rgba(255, 105, 180, 0.35);
+    }
+
+    .message-section h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 12px pink;
+    }
+
+    .message-section p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.5;
+      font-weight: bold;
+    }
+
+    /* 💌 Plus One section */
+    .plusone-section {
+      margin-top: 60px;
+      background: rgba(255, 230, 240, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 50px 20px;
+      text-align: center;
+      color: #c4006e;
+      font-size: 24px;
+      border-top: 3px solid #ff9acb;
+      box-shadow: 0 -5px 25px rgba(255, 105, 180, 0.35);
+    }
+
+    .plusone-section h2 {
+      font-size: 38px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px pink;
+    }
+
+    .plusone-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .plusone-form input,
+    .plusone-form textarea {
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid pink;
+      font-size: 18px;
+      font-family: "Comic Sans MS", cursive;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .plusone-form textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    .plusone-form button {
+      padding: 15px;
+      font-size: 20px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(45deg, hotpink, lightpink);
+      color: white;
+      box-shadow: 0 0 15px pink;
+      transition: 0.3s;
+    }
+
+    .plusone-form button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px hotpink;
+    }
+
+    .confirmation-message {
+      margin-top: 20px;
+      font-size: 22px;
+      color: hotpink;
+      text-shadow: 0 0 10px pink;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎶 Music -->
+<audio id="bgMusic" autoplay loop playsinline>
+  <source src="drill-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+  <h1>Vote for Prom Queen 💖👑</h1>
+
+  <div class="crown left-crown">👑</div>
+  <div class="crown right-crown">👑</div>
+
+  <div class="bow bow1">🎀</div>
+  <div class="bow bow2">🎀</div>
+
+  <div class="buttons">
+    <button onclick="vote('desiree')">💕 Desiree LeShane King</button>
+    <button onclick="vote('destiny')">💕 Destiny Oliver Pottle</button>
+
+    <div class="votes">
+      💖 Desiree: <span id="desireeVotes">0</span> |
+      💖 Destiny: <span id="destinyVotes">0</span>
+    </div>
+  </div>
+
+  <div id="popup" class="popup">💖 You voted! 💖</div>
+</div>
+
+<!-- ✨ Event details + countdown -->
+<div class="event-info">
+  <h2>✨ Prom Night Details ✨</h2>
+
+  <div class="countdown">
+    <p>⏳ Countdown to Prom:</p>
+    <h3 id="timer">Loading...</h3>
+  </div>
+
+  <p><strong>📅 Date:</strong> June 15th, 2027</p>
+  <p><strong>⏰ Time:</strong> 8:00 PM</p>
+  <p><strong>📍 Location:</strong> BCP Ballroom</p>
+</div>
+
+<!-- 💖 Message section -->
+<div class="message-section">
+  <h2>💖 A Special Message 💖</h2>
+  <p>
+    Let one of these girls graduate as Prom Queen in 2027.  
+    Votes will be collected the night before the prom.
+  </p>
+</div>
+
+<!-- 💌 Plus One Request section -->
+<div class="plusone-section">
+  <h2>💌 Request a Plus One 💌</h2>
+
+  <p>Want to bring someone special to prom? Submit your plus one request below!</p>
+
+  <form class="plusone-form" onsubmit="submitPlusOne(event)">
+    <input type="text" id="yourName" placeholder="Your Name" required>
+    <input type="text" id="plusOneName" placeholder="Plus One's Name" required>
+    <textarea id="reason" placeholder="Why you'd like them as your plus one (optional)"></textarea>
+
+    <button type="submit">Submit Request 💖</button>
+  </form>
+
+  <p id="plusOneConfirmation" class="confirmation-message"></p>
+</div>
+
+<script>
+  // 🎶 music fade-in
+  const music = document.getElementById("bgMusic");
+  music.volume = 0;
+
+  function fadeInMusic() {
+    let v = 0;
+    const fade = setInterval(() => {
+      if (v < 0.7) {
+        v += 0.02;
+        music.volume = v;
+      } else clearInterval(fade);
+    }, 200);
+  }
+
+  window.addEventListener("load", () => {
+    music.play().then(fadeInMusic).catch(() => {
+      document.addEventListener("click", () => {
+        music.play();
+        fadeInMusic();
+      }, { once: true });
+    });
+  });
+
+  // 🗳️ voting system
+  let desiree = parseInt(localStorage.getItem("desiree") || "0", 10);
+  let destiny = parseInt(localStorage.getItem("destiny") || "0", 10);
+
+  document.getElementById("desireeVotes").innerText = desiree;
+  document.getElementById("destinyVotes").innerText = destiny;
+
+  function vote(name) {
+    if (name === "desiree") {
+      desiree++;
+      localStorage.setItem("desiree", desiree);
+    } else {
+      destiny++;
+      localStorage.setItem("destiny", destiny);
+    }
+
+    document.getElementById("desireeVotes").innerText = desiree;
+    document.getElementById("destinyVotes").innerText = destiny;
+
+    showPopup();
+    launchConfetti();
+  }
+
+  // 💕 heart cursor trail
+  document.addEventListener("mousemove", (e) => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+
+    heart.style.left = e.pageX + "px";
+    heart.style.top = e.pageY + "px";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  });
+
+  // ✨ glitter
+  function createGlitter() {
+    const g = document.createElement("div");
+    g.className = "glitter";
+
+    g.style.left = Math.random() * window.innerWidth + "px";
+
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 4000);
+  }
+
+  setInterval(createGlitter, 120);
+
+  // 🎉 confetti
+  function launchConfetti() {
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+
+      c.style.left = Math.random() * window.innerWidth + "px";
+      c.style.top = "0px";
+
+      c.style.backgroundColor =
+        ["hotpink", "pink", "#ff69b4", "#ffc0cb"][Math.floor(Math.random() * 4)];
+
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 2000);
+    }
+  }
+
+  // 💌 popup
+  function showPopup() {
+    const popup = document.getElementById("popup");
+    popup.style.display = "block";
+
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 2000);
+  }
+
+  // 🎉 Countdown Timer
+  function updateCountdown() {
+    const eventDate = new Date("June 15, 2027 20:00:00").getTime();
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("timer").innerText = "🎉 It's Prom Night! 🎉";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").innerText =
+      `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // 💌 Plus One Request Handler
+  function submitPlusOne(event) {
+    event.preventDefault();
+
+    const yourName = document.getElementById("yourName").value;
+    const plusOneName = document.getElementById("plusOneName").value;
+
+    document.getElementById("plusOneConfirmation").innerText =
+      `💖 ${yourName}, your request to bring ${plusOneName} has been submitted! 💖`;
+
+    document.getElementById("yourName").value = "";
+    document.getElementById("plusOneName").value = "";
+    document.getElementById("reason").value = "";
+  }
+</script>
+
+</body>
+</html>
+```
